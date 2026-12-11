@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+server/data/
+.ui5-tools/
+~$*.docx
