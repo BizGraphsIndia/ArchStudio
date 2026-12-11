@@ -4,6 +4,7 @@
  *   npm run create-admin -- you@company.com   (asks for the rest)
  * Only a bcrypt hash of the password is stored.
  */
+import 'dotenv/config';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import bcrypt from 'bcryptjs';

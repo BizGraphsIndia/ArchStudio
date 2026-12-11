@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { db, ensureSchema } from './knex.js';
 
 ensureSchema()

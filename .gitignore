@@ -5,3 +5,5 @@ dist/
 server/data/
 .ui5-tools/
 ~$*.docx
+.wrangler/
+.dev.vars

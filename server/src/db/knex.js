@@ -4,8 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from '../config.js';
 
-/** Dates come back as Date (pg/mysql) or epoch ms (SQLite) - always return ISO strings. */
-export const toIso = (v) => (v === null || v === undefined ? null : new Date(typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v).toISOString());
+export { toIso } from './util.js';
 
 export const isSqlite = config.db.client === 'better-sqlite3';
 

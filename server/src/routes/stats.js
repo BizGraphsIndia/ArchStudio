@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { db, toIso } from '../db/knex.js';
+import { repo } from '../db/repo.js';
+import { toIso } from '../db/util.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -14,7 +15,7 @@ export const EVENT_TYPES = [
 
 export async function logEvent(userId, type, { diagramType = null, elementCount = null, meta = null } = {}) {
   try {
-    await db('usage_events').insert({
+    await repo().insertEvent({
       user_id: userId,
       event_type: type,
       diagram_type: diagramType ? String(diagramType).slice(0, 32) : null,
@@ -54,17 +55,9 @@ router.get('/summary', async (req, res, next) => {
   try {
     const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 365);
     const since = new Date(Date.now() - days * 86400000);
-    const rows = await db('usage_events')
-      .where('user_id', req.userId)
-      .andWhere('created_at', '>=', since)
-      .orderBy('created_at', 'asc')
-      .select('event_type', 'diagram_type', 'element_count', 'meta', 'created_at');
+    const rows = await repo().eventsSince(req.userId, since);
 
-    const allTime = await db('usage_events')
-      .where('user_id', req.userId)
-      .select('event_type')
-      .count({ n: '*' })
-      .groupBy('event_type');
+    const allTime = await repo().eventCountsForUser(req.userId);
 
     const byType = {};
     const byDay = {};
@@ -99,7 +92,7 @@ router.get('/summary', async (req, res, next) => {
       if (r.event_type === 'page_view' && meta?.page) pages[meta.page] = (pages[meta.page] || 0) + 1;
     }
 
-    const user = await db('users').where({ id: req.userId }).first('created_at', 'last_login_at');
+    const user = await repo().findUserById(req.userId);
 
     res.json({
       days,
@@ -118,12 +111,7 @@ router.get('/summary', async (req, res, next) => {
 
 router.get('/recent', async (req, res, next) => {
   try {
-    const rows = await db('usage_events')
-      .where('user_id', req.userId)
-      .whereNot('event_type', 'page_view')
-      .orderBy('created_at', 'desc')
-      .limit(Math.min(Number(req.query.limit) || 20, 100))
-      .select('id', 'event_type', 'diagram_type', 'element_count', 'created_at');
+    const rows = await repo().recentEvents(req.userId, Math.min(Number(req.query.limit) || 20, 100));
     res.json({ events: rows.map((r) => ({ ...r, created_at: toIso(r.created_at) })) });
   } catch (e) { next(e); }
 });

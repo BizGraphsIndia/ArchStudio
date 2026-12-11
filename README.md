@@ -91,6 +91,9 @@ ArchFlow user, database and tables. It is safe to run again. Plain SQL is also i
 
 When you use an AI feature, a summary of the open diagram (labels, descriptions and properties) is sent to the provider you configured. Nothing is stored there by ArchFlow.
 
+### Deploying to Cloudflare
+The app can run on Cloudflare Workers with a D1 database. See **[DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md)**.
+
 ### Production build (single server)
 ```bash
 npm run build      # builds client/dist

@@ -8,6 +8,7 @@
  * Uses DB_* from server/.env for the ArchFlow user/database, and an administrator account
  * (DB_ADMIN_USER / DB_ADMIN_PASSWORD in .env, or you are asked for them).
  */
+import 'dotenv/config';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import knexLib from 'knex';

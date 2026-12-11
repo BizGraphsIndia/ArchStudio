@@ -1,13 +1,13 @@
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
+import { repo } from '../db/repo.js';
 
 export function signToken(user) {
   return jwt.sign({ sub: user.id, email: user.email }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
 }
 
 export async function requireAdmin(req, res, next) {
-  const { db } = await import('../db/knex.js');
-  const u = await db('users').where({ id: req.userId }).first('role');
+  const u = await repo().findUserById(req.userId);
   if (u?.role !== 'admin') return res.status(403).json({ error: 'Administrator access required' });
   next();
 }

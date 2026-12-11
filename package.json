@@ -14,12 +14,25 @@
     "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client ci && npm --prefix client run build",
     "start": "npm --prefix server start",
-    "create-admin": "npm --prefix server run create-admin --"
+    "create-admin": "npm --prefix server run create-admin --",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "cf:migrate": "wrangler d1 migrations apply archflow --remote",
+    "cf:migrate:local": "wrangler d1 migrations apply archflow --local",
+    "cf:create-admin": "node scripts/cf-create-admin.mjs"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "wrangler": "^4.173.1"
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3"
   }
 }

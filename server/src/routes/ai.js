@@ -1,12 +1,10 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
 import { config } from '../config.js';
 import { requireAuth } from '../middleware/auth.js';
 import { logEvent } from './stats.js';
 
 const router = Router();
 router.use(requireAuth);
-router.use(rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 
 const SYSTEM_BASE = `You are ArchFlow Assistant, an expert solution architect embedded in a diagramming tool used by SAP and cloud consultants.
 You know SAP BW (7.x), SAP BW/4HANA, SAP S/4HANA (CDS views, ODP, SLT), SAP Profitability and Performance Management (PaPM), SAP Business Planning and Consolidation (BPC), SAP Analytics Cloud (SAC), SAP Business Data Cloud (BDC, Datasphere, Databricks), SAP BTP services (Integration Suite, CAP, HANA Cloud, AI Core), and AWS, Microsoft Azure, Google Cloud, plus AI/ML and GenAI architectures.
