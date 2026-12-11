@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers config for ArchFlow Studio (front end only).
+  // "name" must match the Worker name shown in your Cloudflare dashboard.
+  "name": "archstudio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./client/dist",
+    "not_found_handling": "single-page-application"
+  }
+}
